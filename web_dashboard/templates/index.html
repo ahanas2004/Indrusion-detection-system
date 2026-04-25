@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intrusion Attempts</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 40px;
+            border-bottom: 2px solid #eee;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.8em;
+            margin-bottom: 15px;
+        }
+
+        .header i {
+            margin-right: 10px;
+            color: #3498db;
+        }
+
+        .main-content {
+            padding: 20px 0;
+        }
+
+        .attempts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .attempt-card {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .attempt-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header h3 {
+            margin: 0;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .card-header .timestamp {
+            font-size: 0.95em;
+            color: #777;
+            margin: 0;
+        }
+
+        .card-header i {
+            margin-right: 8px;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .image-container {
+            width: 100%;
+            overflow: hidden;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .image-container img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .image-container img:hover {
+            opacity: 0.9;
+        }
+
+        .status-success {
+            color: #2ecc71; /* Emerald */
+        }
+
+        .status-failed {
+            color: #e74c3c; /* Alizarin */
+        }
+
+        .status-info {
+            color: #3498db; /* Belize Hole */
+        }
+
+        .status-error {
+            color: #f39c12; /* Orange */
+        }
+
+        .loading-state, .empty-state, .error-state {
+            text-align: center;
+            padding: 40px;
+            color: #777;
+        }
+
+        .loading-state i, .empty-state i, .error-state i {
+            margin-bottom: 15px;
+            font-size: 2em;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-top: 2px solid #eee;
+            color: #777;
+            font-size: 0.9em;
+            flex-shrink: 0; /* Prevent footer from shrinking */
+        }
+
+        /* Font Awesome Icons (Ensure you have this linked in the head) */
+        /* .fas, .far { ... } */
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-shield-alt"></i> Intrusion Attempts</h1>
+        </header>
+        <main class="main-content">
+            <div id="attempts-container" class="attempts-grid">
+                {% if not logs %}
+                    <p class="empty-state"><i class="fas fa-info-circle"></i> No intrusion attempts recorded yet.</p>
+                {% else %}
+                    {% for log in logs %}
+                        <div class="attempt-card">
+                            <div class="card-header">
+                                <h3 class="status {% if 'recognized' in log.status %}status-success{% else %}status-failed{% endif %}">
+                                    <i class="fas {% if 'recognized' in log.status %}fa-check-circle{% else %}fa-exclamation-triangle{% endif %}"></i> {{ log.status }}
+                                </h3>
+                                <p class="timestamp"><i class="far fa-clock"></i> {{ log.timestamp }}</p>
+                            </div>
+                            <div class="card-body">
+                                <div class="image-container">
+                                    <img src="/images/{{ log.image_filename }}" alt="Intruder Image">
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </main>
+        <footer class="footer">
+            <p>&copy; 2025 Intrusion Detection System</p>
+        </footer>
+    </div>
+</body>
+</html>

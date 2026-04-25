@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+.env
+
+# Project specific
+config/config.yaml
+captured_images/
+intrusion_log.json
+logs/
+face_data/
+*.log

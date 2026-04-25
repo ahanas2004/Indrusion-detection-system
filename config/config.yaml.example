@@ -1,0 +1,39 @@
+# Firebase Configuration
+firebase:
+  type: "service_account"
+  project_id: "your-project-id"
+  private_key_id: "your-private-key-id"
+  private_key: "-----BEGIN PRIVATE KEY-----\nYOUR_PRIVATE_KEY_HERE\n-----END PRIVATE KEY-----\n"
+  client_email: "your-client-email"
+  client_id: "your-client-id"
+  auth_uri: "https://accounts.google.com/o/oauth2/auth"
+  token_uri: "https://oauth2.googleapis.com/token"
+  auth_provider_x509_cert_url: "https://www.googleapis.com/oauth2/v1/certs"
+  client_x509_cert_url: "your-cert-url"
+  universe_domain: "googleapis.com"
+  credential_path: "path/to/serviceAccountKey.json"
+  storageBucket: "your-bucket.appspot.com"
+
+# Email Configuration
+email:
+  sender_email: "your-email@gmail.com"
+  sender_password: "your-app-password"
+  recipient_email: "recipient-email@gmail.com"
+
+# Telegram Bot Configuration
+telegram:
+  bot_token: "your-bot-token"
+  chat_id: "your-chat-id"
+
+# Face Recognition Configuration
+face_recognition:
+  authorized_face_path: "face_data/authorized_user.jpg"
+  recognition_threshold: 0.6
+
+# Logging Configuration
+logging:
+  log_file: "logs/intrusion.log"
+
+# Intrusion Detection Configuration
+intrusion:
+  max_failed_attempts: 3
