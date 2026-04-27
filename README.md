@@ -45,3 +45,6 @@ An AI-powered Intrusion Detection System that uses face recognition to detect un
 
 ## License
 MIT
+
+
+---\n*Last updated: 2026-04-27*
